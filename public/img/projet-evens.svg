@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <defs>
+    <linearGradient id="bgEv" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a18" />
+      <stop offset="50%" stop-color="#1e1b4b" />
+      <stop offset="100%" stop-color="#312e81" />
+    </linearGradient>
+    <linearGradient id="accentEv" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="cardEv" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="rgba(255,255,255,0.12)" />
+      <stop offset="100%" stop-color="rgba(255,255,255,0.03)" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bgEv)" />
+
+  <!-- Decorative glowing orbs -->
+  <circle cx="650" cy="90" r="140" fill="#4f46e5" opacity="0.25" />
+  <circle cx="150" cy="380" r="160" fill="#06b6d4" opacity="0.18" />
+
+  <!-- Browser/App window mockup -->
+  <rect x="55" y="34" width="690" height="392" rx="18" fill="#0b1120" stroke="rgba(129,140,248,0.38)" stroke-width="1.5" />
+  <rect x="55" y="34" width="690" height="44" rx="18" fill="#111827" />
+  <circle cx="84" cy="56" r="6" fill="#ef4444" />
+  <circle cx="104" cy="56" r="6" fill="#f59e0b" />
+  <circle cx="124" cy="56" r="6" fill="#10b981" />
+  <rect x="230" y="45" width="340" height="22" rx="6" fill="#1e293b" />
+  <text x="400" y="60" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="11" text-anchor="middle">https://evens-iqik.onrender.com/evenements</text>
+
+  <!-- Brand Header inside mockup -->
+  <rect x="88" y="98" width="40" height="40" rx="10" fill="url(#accentEv)" />
+  <path d="M100 109h16M100 118h11M100 127h16" stroke="#fff" stroke-width="2.5" stroke-linecap="round" />
+  <text x="140" y="125" fill="#ffffff" font-family="system-ui, sans-serif" font-size="22" font-weight="800" letter-spacing="0.5">EVENS</text>
+  <rect x="580" y="103" width="132" height="32" rx="8" fill="url(#accentEv)" />
+  <text x="646" y="123" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">+ Créer un événement</text>
+
+  <!-- Hero headline inside app -->
+  <text x="88" y="172" fill="#ffffff" font-family="system-ui, sans-serif" font-size="20" font-weight="700">Découvrez, réservez et organisez des événements d’exception</text>
+  <text x="88" y="196" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="12.5">Conférences · Concerts · Ateliers · Rencontres professionnelles · Billetterie en ligne</text>
+
+  <!-- Event Cards Row -->
+  <!-- Card 1 -->
+  <rect x="88" y="218" width="196" height="178" rx="12" fill="url(#cardEv)" stroke="rgba(129,140,248,0.28)" />
+  <rect x="100" y="230" width="172" height="68" rx="8" fill="#312e81" />
+  <rect x="110" y="240" width="68" height="18" rx="4" fill="#4f46e5" />
+  <text x="144" y="253" fill="#ffffff" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">CONFÉRENCE</text>
+  <text x="102" y="320" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Tech &amp; Cyber Summit</text>
+  <text x="102" y="339" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Dakar · Places disponibles</text>
+  <rect x="102" y="355" width="168" height="26" rx="6" fill="rgba(79,70,229,0.35)" stroke="#6366f1" />
+  <text x="186" y="372" fill="#e0e7ff" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Réserver ma place</text>
+
+  <!-- Card 2 -->
+  <rect x="302" y="218" width="196" height="178" rx="12" fill="url(#cardEv)" stroke="rgba(6,182,212,0.32)" />
+  <rect x="314" y="230" width="172" height="68" rx="8" fill="#164e63" />
+  <rect x="324" y="240" width="60" height="18" rx="4" fill="#0891b2" />
+  <text x="354" y="253" fill="#ffffff" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">ATELIER</text>
+  <text x="316" y="320" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">DevOps &amp; Cloud Lab</text>
+  <text x="316" y="339" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">En ligne &amp; Présentiel</text>
+  <rect x="316" y="355" width="168" height="26" rx="6" fill="rgba(6,182,212,0.3)" stroke="#06b6d4" />
+  <text x="400" y="372" fill="#cffafe" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Réserver ma place</text>
+
+  <!-- Card 3 -->
+  <rect x="516" y="218" width="196" height="178" rx="12" fill="url(#cardEv)" stroke="rgba(16,185,129,0.28)" />
+  <rect x="528" y="230" width="172" height="68" rx="8" fill="#064e3b" />
+  <rect x="538" y="240" width="66" height="18" rx="4" fill="#059669" />
+  <text x="571" y="253" fill="#ffffff" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" text-anchor="middle">FESTIVAL</text>
+  <text x="530" y="320" fill="#ffffff" font-family="system-ui, sans-serif" font-size="12.5" font-weight="700">Soirée &amp; Networking</text>
+  <text x="530" y="339" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="10.5">Billetterie &amp; QR Code</text>
+  <rect x="530" y="355" width="168" height="26" rx="6" fill="rgba(16,185,129,0.3)" stroke="#10b981" />
+  <text x="614" y="372" fill="#d1fae5" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" text-anchor="middle">Réserver ma place</text>
+</svg>
+

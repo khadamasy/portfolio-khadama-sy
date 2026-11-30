@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <defs>
+    <linearGradient id="bgWin" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a18" />
+      <stop offset="55%" stop-color="#0a1936" />
+      <stop offset="100%" stop-color="#0e2954" />
+    </linearGradient>
+    <linearGradient id="msBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0078d4" />
+      <stop offset="100%" stop-color="#00adef" />
+    </linearGradient>
+    <linearGradient id="npsGreen" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#10b981" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bgWin)" />
+
+  <g stroke="rgba(130,170,255,0.06)" stroke-width="1">
+    <line x1="0" y1="80" x2="800" y2="80" />
+    <line x1="0" y1="160" x2="800" y2="160" />
+    <line x1="0" y1="240" x2="800" y2="240" />
+    <line x1="0" y1="320" x2="800" y2="320" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="160" y1="0" x2="160" y2="460" />
+    <line x1="320" y1="0" x2="320" y2="460" />
+    <line x1="480" y1="0" x2="480" y2="460" />
+    <line x1="640" y1="0" x2="640" y2="460" />
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="40" y="24" width="720" height="44" rx="12" fill="#0d1b3a" stroke="rgba(0,173,239,0.38)" />
+  <circle cx="66" cy="46" r="6" fill="#00adef" />
+  <text x="84" y="51" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">ADMINISTRATION WINDOWS SERVER 2016 — ACTIVE DIRECTORY · DNS/DHCP · IIS/FTPS · NPS RADIUS</text>
+
+  <!-- Card 1: Active Directory (AD DS) & Profils itinérants -->
+  <rect x="40" y="92" width="345" height="135" rx="14" fill="#0b1833" stroke="#00adef" stroke-width="2" />
+  <rect x="56" y="106" width="313" height="24" rx="6" fill="url(#msBlue)" />
+  <text x="212" y="122" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">1. ACTIVE DIRECTORY (AD DS) &amp; DOMAINE</text>
+  <text x="58" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Contrôleur de domaine (ghost.sn), Forêt, Arbre &amp; OU</text>
+  <text x="58" y="170" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Gestion des utilisateurs, groupes &amp; jonction au domaine</text>
+  <text x="58" y="190" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Déploiement de profils itinérants (Roaming Profiles)</text>
+
+  <!-- Card 2: DNS & DHCP -->
+  <rect x="415" y="92" width="345" height="135" rx="14" fill="#0b1833" stroke="#818cf8" stroke-width="2" />
+  <rect x="431" y="106" width="313" height="24" rx="6" fill="#4f46e5" />
+  <text x="587" y="122" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">2. SERVICES RÉSEAU DNS &amp; DHCP (DORA)</text>
+  <text x="433" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Serveur DNS : zones directe et inversée (A, PTR, CNAME)</text>
+  <text x="433" y="170" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Serveur DHCP : étendues IP, réservations &amp; exclusions</text>
+  <text x="433" y="190" fill="#a5b4fc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Attribution automatique et résolution de noms validées</text>
+
+  <!-- Card 3: Serveur Web IIS & FTPS -->
+  <rect x="40" y="252" width="345" height="135" rx="14" fill="#0b1833" stroke="#38bdf8" stroke-width="2" />
+  <rect x="56" y="266" width="313" height="24" rx="6" fill="#0284c7" />
+  <text x="212" y="282" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">3. SERVEUR WEB IIS &amp; FTPS SÉCURISÉ (TLS)</text>
+  <text x="58" y="310" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Déploiement d’IIS et hébergement de sites Web internes</text>
+  <text x="58" y="330" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Serveur FTP (modes actif/passif) chiffré avec SSL/TLS</text>
+  <text x="58" y="350" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Isolation stricte des répertoires utilisateurs</text>
+
+  <!-- Card 4: NPS (RADIUS), GPO & Wi-Fi sécurisé -->
+  <rect x="415" y="252" width="345" height="135" rx="14" fill="#0b1833" stroke="#10b981" stroke-width="2" />
+  <rect x="431" y="266" width="313" height="24" rx="6" fill="url(#npsGreen)" />
+  <text x="587" y="282" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">4. SERVEUR NPS (RADIUS), GPO &amp; WI-FI 802.1X</text>
+  <text x="433" y="310" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Rôle Network Policy Server (NPS / protocole RADIUS)</text>
+  <text x="433" y="330" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Authentification Wi-Fi d’entreprise via point d’accès</text>
+  <text x="433" y="350" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Déploiement de stratégies de groupe (GPO) de sécurité</text>
+
+  <!-- Bottom status bar -->
+  <rect x="40" y="406" width="720" height="32" rx="8" fill="rgba(0,173,239,0.12)" stroke="rgba(0,173,239,0.38)" />
+  <circle cx="62" cy="422" r="5" fill="#00adef" />
+  <text x="78" y="426" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Infrastructure Microsoft complète : Annuaire AD DS, Profils Itinérants, DNS/DHCP, IIS/FTPS TLS, GPO &amp; Wi-Fi NPS/RADIUS</text>
+</svg>
+

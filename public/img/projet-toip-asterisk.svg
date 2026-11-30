@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <defs>
+    <linearGradient id="bgVoip" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a18" />
+      <stop offset="55%" stop-color="#0c1735" />
+      <stop offset="100%" stop-color="#1e1b4b" />
+    </linearGradient>
+    <linearGradient id="astOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+    <linearGradient id="rtcBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bgVoip)" />
+
+  <g stroke="rgba(130,170,255,0.06)" stroke-width="1">
+    <line x1="0" y1="80" x2="800" y2="80" />
+    <line x1="0" y1="160" x2="800" y2="160" />
+    <line x1="0" y1="240" x2="800" y2="240" />
+    <line x1="0" y1="320" x2="800" y2="320" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="160" y1="0" x2="160" y2="460" />
+    <line x1="320" y1="0" x2="320" y2="460" />
+    <line x1="480" y1="0" x2="480" y2="460" />
+    <line x1="640" y1="0" x2="640" y2="460" />
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="40" y="24" width="720" height="44" rx="12" fill="#0d1b3a" stroke="rgba(249,115,22,0.35)" />
+  <circle cx="66" cy="46" r="6" fill="#f97316" />
+  <text x="84" y="51" fill="#ffffff" font-family="system-ui, sans-serif" font-size="14" font-weight="700">TÉLÉPHONIE SUR IP &amp; SERVICES AVANCÉS — ASTERISK · SIP/RTP · WEBRTC · MYSQL · API ARI</text>
+
+  <!-- Connecting lines -->
+  <line x1="250" y1="155" x2="305" y2="155" stroke="#f97316" stroke-width="2.5" stroke-dasharray="5 3" />
+  <line x1="505" y1="155" x2="555" y2="155" stroke="#06b6d4" stroke-width="2.5" stroke-dasharray="5 3" />
+  <line x1="405" y1="225" x2="405" y2="265" stroke="#10b981" stroke-width="2.5" />
+
+  <!-- Left: Clients SIP & WebRTC -->
+  <rect x="40" y="95" width="210" height="130" rx="14" fill="#0b1833" stroke="#38bdf8" stroke-width="2" />
+  <rect x="55" y="108" width="180" height="24" rx="6" fill="url(#rtcBlue)" />
+  <text x="145" y="124" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">CLIENTS SIP &amp; WEBRTC</text>
+  <text x="57" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Softphones SIP (PortSIP)</text>
+  <text x="57" y="169" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• WebRTC : ctxPhone &amp; CyberPhone</text>
+  <text x="57" y="188" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Traversée NAT : ICE / STUN / TURN</text>
+  <text x="57" y="207" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Audio/Vidéo : Opus, G.711, VP8</text>
+
+  <!-- Center: Serveur IPBX Asterisk -->
+  <rect x="305" y="95" width="200" height="130" rx="14" fill="#0b1833" stroke="#f97316" stroke-width="2.2" />
+  <rect x="320" y="108" width="170" height="24" rx="6" fill="url(#astOrange)" />
+  <text x="405" y="124" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">IPBX ASTERISK (UBUNTU)</text>
+  <text x="322" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Signalisation SIP &amp; Flux RTP/RTCP</text>
+  <text x="322" y="169" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Voicemail, IVR &amp; Conférences</text>
+  <text x="322" y="188" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Centre d’appels (Queues &amp; Music)</text>
+  <text x="322" y="207" fill="#fdba74" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Transfert &amp; Parking d’appels</text>
+
+  <!-- Right: Applications vocales API ARI -->
+  <rect x="555" y="95" width="205" height="130" rx="14" fill="#0b1833" stroke="#10b981" stroke-width="2" />
+  <rect x="570" y="108" width="175" height="24" rx="6" fill="#059669" />
+  <text x="657" y="124" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">APPLICATIONS TOIP (ARI)</text>
+  <text x="572" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Consultation vocale de solde</text>
+  <text x="572" y="169" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Suivi calendrier de vaccination</text>
+  <text x="572" y="188" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Appels sortants automatiques</text>
+  <text x="572" y="207" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Scripts &amp; synthèse vocale</text>
+
+  <!-- Bottom: Base MySQL + Interface Web CRUD PHP + Wireshark -->
+  <rect x="40" y="265" width="720" height="120" rx="14" fill="#0b1833" stroke="#60a5fa" stroke-width="1.8" />
+  <rect x="58" y="280" width="320" height="24" rx="6" fill="#1d4ed8" />
+  <text x="218" y="296" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">GESTION DYNAMIQUE MYSQL &amp; INTERFACE CRUD PHP</text>
+  <text x="60" y="324" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Provisionnement temps réel des comptes SIP et WebRTC dans MySQL</text>
+  <text x="60" y="344" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Portail Web CRUD (ajout, modification, suppression d’extensions)</text>
+  <text x="60" y="364" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Journalisation et consultation de l’historique des appels (historique.php / CDR)</text>
+
+  <rect x="435" y="280" width="305" height="88" rx="10" fill="#0f2347" stroke="rgba(56,189,248,0.35)" />
+  <text x="455" y="304" fill="#38bdf8" font-family="system-ui, sans-serif" font-size="12" font-weight="700">Ingénierie Trafic &amp; Analyse Wireshark</text>
+  <text x="455" y="325" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Capture des trames SIP INVITE / 200 OK / ACK</text>
+  <text x="455" y="344" fill="#cbd5e1" font-family="system-ui, sans-serif" font-size="11">• Dimensionnement bande passante &amp; gigue (&lt;150 ms)</text>
+
+  <!-- Bottom status bar -->
+  <rect x="40" y="406" width="720" height="32" rx="8" fill="rgba(249,115,22,0.12)" stroke="rgba(249,115,22,0.38)" />
+  <circle cx="62" cy="422" r="5" fill="#f97316" />
+  <text x="78" y="426" fill="#ffedd5" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Architecture ToIP complète : Serveur Asterisk, Services d’entreprise, WebRTC, CRUD MySQL/PHP et Applications ARI</text>
+</svg>
+

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <defs>
+    <linearGradient id="bgMob" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a18" />
+      <stop offset="55%" stop-color="#0b1633" />
+      <stop offset="100%" stop-color="#1b143b" />
+    </linearGradient>
+    <linearGradient id="lteBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+    <linearGradient id="fivegPink" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#7c3aed" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bgMob)" />
+
+  <g stroke="rgba(130,170,255,0.06)" stroke-width="1">
+    <line x1="0" y1="80" x2="800" y2="80" />
+    <line x1="0" y1="160" x2="800" y2="160" />
+    <line x1="0" y1="240" x2="800" y2="240" />
+    <line x1="0" y1="320" x2="800" y2="320" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="160" y1="0" x2="160" y2="460" />
+    <line x1="320" y1="0" x2="320" y2="460" />
+    <line x1="480" y1="0" x2="480" y2="460" />
+    <line x1="640" y1="0" x2="640" y2="460" />
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="40" y="24" width="720" height="44" rx="12" fill="#0d1b3a" stroke="rgba(236,72,153,0.38)" />
+  <circle cx="66" cy="46" r="6" fill="#ec4899" />
+  <text x="84" y="51" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">RÉSEAUX MOBILES CELLULAIRES 2G / 3G / 4G / 5G — OSMOCOM · SRSRAN (SDR) · OPEN5GS · UERANSIM</text>
+
+  <!-- Card 1: Ingénierie Cellulaire & Programmation SIM/USIM -->
+  <rect x="40" y="92" width="345" height="135" rx="14" fill="#0b1833" stroke="#f59e0b" stroke-width="2" />
+  <rect x="56" y="106" width="313" height="24" rx="6" fill="#d97706" />
+  <text x="212" y="122" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">1. ARCHITECTURE CELLULAIRE &amp; CARTES SIM/USIM</text>
+  <text x="58" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Cellules (Macro/Micro/Pico/Femto), FDMA/TDMA/CDMA</text>
+  <text x="58" y="170" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Identités IMSI (MCC 608 / MNC), MSISDN, IMEI, TMSI</text>
+  <text x="58" y="190" fill="#fde68a" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Programmation SIM/USIM : clés Ki, OPc, Milenage/XOR</text>
+
+  <!-- Card 2: Réseau 2G GSM / 3G UMTS avec Osmocom -->
+  <rect x="415" y="92" width="345" height="135" rx="14" fill="#0b1833" stroke="#10b981" stroke-width="2" />
+  <rect x="431" y="106" width="313" height="24" rx="6" fill="#059669" />
+  <text x="587" y="122" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">2. RÉSEAU 2G / 3G AVEC SUITE OSMOCOM</text>
+  <text x="433" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Architecture BSS (BTS/BSC), NSS (MSC/HLR/VLR/AuC)</text>
+  <text x="433" y="170" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Évolution GPRS/EDGE (SGSN/GGSN) &amp; 3G UTRAN (NodeB/RNC)</text>
+  <text x="433" y="190" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Déploiement OsmoHLR/MSC : appels vocaux &amp; envoi SMS</text>
+
+  <!-- Card 3: Réseau Privé 4G LTE srsRAN + SDR USRP -->
+  <rect x="40" y="252" width="345" height="135" rx="14" fill="#0b1833" stroke="#06b6d4" stroke-width="2" />
+  <rect x="56" y="266" width="313" height="24" rx="6" fill="url(#lteBlue)" />
+  <text x="212" y="282" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">3. RÉSEAU PRIVÉ 4G LTE (SRSRAN &amp; SDR USRP)</text>
+  <text x="58" y="310" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Cœur EPC Full-IP (MME, HSS, SGW, PGW) &amp; eNodeB</text>
+  <text x="58" y="330" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Déploiement srsEPC, srsENB &amp; srsUE (netns ue1, ZMQ)</text>
+  <text x="58" y="350" fill="#67e8f9" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Radio SDR USRP (pilotes UHD) &amp; Handover intra-eNB</text>
+
+  <!-- Card 4: Réseau 5G Standalone (Open5GS & UERANSIM) -->
+  <rect x="415" y="252" width="345" height="135" rx="14" fill="#0b1833" stroke="#ec4899" stroke-width="2" />
+  <rect x="431" y="266" width="313" height="24" rx="6" fill="url(#fivegPink)" />
+  <text x="587" y="282" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">4. RÉSEAU 5G SA (OPEN5GS &amp; UERANSIM)</text>
+  <text x="433" y="310" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Architecture 5G NSA vs 5G SA &amp; Cœur 5GC (AMF/SMF/AUSF)</text>
+  <text x="433" y="330" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Déploiement du cœur Open5GS sur Ubuntu (interface N2/NGAP)</text>
+  <text x="433" y="350" fill="#f9a8d4" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Interconnexion gNodeB &amp; UE 5G avec UERANSIM</text>
+
+  <!-- Bottom status bar -->
+  <rect x="40" y="406" width="720" height="32" rx="8" fill="rgba(236,72,153,0.12)" stroke="rgba(236,72,153,0.38)" />
+  <circle cx="62" cy="422" r="5" fill="#ec4899" />
+  <text x="78" y="426" fill="#fce7f3" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Évolution 2G → 5G : Programmation SIM, GSM Osmocom, 4G LTE privée srsRAN/USRP et Cœur 5G SA Open5GS</text>
+</svg>
+

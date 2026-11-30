@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 460" width="800" height="460">
+  <defs>
+    <linearGradient id="bgVirt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050a18" />
+      <stop offset="55%" stop-color="#0b1836" />
+      <stop offset="100%" stop-color="#12284c" />
+    </linearGradient>
+    <linearGradient id="dockBlue" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="100%" stop-color="#2496ed" />
+    </linearGradient>
+    <linearGradient id="kvmOrange" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ea580c" />
+      <stop offset="100%" stop-color="#f59e0b" />
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="460" fill="url(#bgVirt)" />
+
+  <g stroke="rgba(130,170,255,0.06)" stroke-width="1">
+    <line x1="0" y1="80" x2="800" y2="80" />
+    <line x1="0" y1="160" x2="800" y2="160" />
+    <line x1="0" y1="240" x2="800" y2="240" />
+    <line x1="0" y1="320" x2="800" y2="320" />
+    <line x1="0" y1="400" x2="800" y2="400" />
+    <line x1="160" y1="0" x2="160" y2="460" />
+    <line x1="320" y1="0" x2="320" y2="460" />
+    <line x1="480" y1="0" x2="480" y2="460" />
+    <line x1="640" y1="0" x2="640" y2="460" />
+  </g>
+
+  <!-- Title Banner -->
+  <rect x="40" y="24" width="720" height="44" rx="12" fill="#0d1b3a" stroke="rgba(36,150,237,0.38)" />
+  <circle cx="66" cy="46" r="6" fill="#2496ed" />
+  <text x="84" y="51" fill="#ffffff" font-family="system-ui, sans-serif" font-size="13.5" font-weight="700">VIRTUALISATION &amp; CONTENEURISATION — KVM/LIBVIRT · HYPER-V · WSL 2 · LXC/LXD · DOCKER COMPOSE</text>
+
+  <!-- Card 1: Hyperviseurs KVM/QEMU, Libvirt & Virt-Manager -->
+  <rect x="40" y="92" width="345" height="135" rx="14" fill="#0b1833" stroke="#f97316" stroke-width="2" />
+  <rect x="56" y="106" width="313" height="24" rx="6" fill="url(#kvmOrange)" />
+  <text x="212" y="122" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">1. HYPERVISEUR KVM / QEMU &amp; LIBVIRT</text>
+  <text x="58" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Virtualisation matérielle VT-x/AMD-V, virsh &amp; Virt-Manager</text>
+  <text x="58" y="170" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Définition XML (ubuntu-vm.xml), disques qcow2 &amp; bridge br0</text>
+  <text x="58" y="190" fill="#fdba74" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Commutateur virtuel NAT virbr0 &amp; service dnsmasq</text>
+
+  <!-- Card 2: Hyper-V, VirtualBox, WSL 2 & Accès Distant (RDP/noVNC) -->
+  <rect x="415" y="92" width="345" height="135" rx="14" fill="#0b1833" stroke="#38bdf8" stroke-width="2" />
+  <rect x="431" y="106" width="313" height="24" rx="6" fill="#0284c7" />
+  <text x="587" y="122" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">2. HYPER-V, VIRTUALBOX, WSL 2 &amp; NOVNC</text>
+  <text x="433" y="150" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Déploiement de VM sous Microsoft Hyper-V &amp; VirtualBox</text>
+  <text x="433" y="170" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• WSL 2 : intégration native d’Ubuntu 22.04 et Kali Linux</text>
+  <text x="433" y="190" fill="#7dd3fc" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Accès graphique : RDP, xrdp, TightVNC &amp; proxy web noVNC</text>
+
+  <!-- Card 3: Conteneurs Système LXC / LXD & ZFS -->
+  <rect x="40" y="252" width="345" height="135" rx="14" fill="#0b1833" stroke="#10b981" stroke-width="2" />
+  <rect x="56" y="266" width="313" height="24" rx="6" fill="#059669" />
+  <text x="212" y="282" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">3. CONTENEURS SYSTÈME LXC / LXD &amp; ZFS</text>
+  <text x="58" y="310" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Initialisation de l’hyperviseur LXD avec pool ZFS (lxd init)</text>
+  <text x="58" y="330" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Déploiement de conteneurs OS complets &amp; clés SSH</text>
+  <text x="58" y="350" fill="#6ee7b7" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Administration CLI (lxc list/exec) &amp; interface LXD UI</text>
+
+  <!-- Card 4: Docker, Réseaux Bridge & Stack Docker Compose -->
+  <rect x="415" y="252" width="345" height="135" rx="14" fill="#0b1833" stroke="#2496ed" stroke-width="2" />
+  <rect x="431" y="266" width="313" height="24" rx="6" fill="url(#dockBlue)" />
+  <text x="587" y="282" fill="#ffffff" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">4. DOCKER, BRIDGE &amp; DOCKER COMPOSE</text>
+  <text x="433" y="310" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Création d’images sur mesure (docker commit) &amp; conteneurs</text>
+  <text x="433" y="330" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="11">• Réseau bridge isolé (mon_pont 172.18.0.0/16) inter-conteneurs</text>
+  <text x="433" y="350" fill="#93c5fd" font-family="system-ui, sans-serif" font-size="11" font-weight="600">• Stack Docker Compose : WordPress + MySQL + phpMyAdmin</text>
+
+  <!-- Bottom status bar -->
+  <rect x="40" y="406" width="720" height="32" rx="8" fill="rgba(36,150,237,0.12)" stroke="rgba(36,150,237,0.38)" />
+  <circle cx="62" cy="422" r="5" fill="#2496ed" />
+  <text x="78" y="426" fill="#e0f2fe" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600">Maîtrise complète de la virtualisation (KVM, Hyper-V, VirtualBox, WSL 2) et des conteneurs (LXC/LXD, Docker Compose)</text>
+</svg>
+
