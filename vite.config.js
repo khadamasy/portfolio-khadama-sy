@@ -22,7 +22,7 @@ export default defineConfig({
     headers: {
       ...SECURITY_HEADERS,
       'Content-Security-Policy':
-        "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self'; script-src 'self'; object-src 'none'; worker-src 'none'; manifest-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' mailto: https://formspree.io; frame-ancestors 'none'; base-uri 'self'",
+        "default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; script-src 'self'; object-src 'none'; worker-src 'none'; manifest-src 'self'; connect-src 'self' https://formspree.io; form-action 'self' mailto: https://formspree.io; frame-ancestors 'none'; base-uri 'self'",
     },
   },
   build: {

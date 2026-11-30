@@ -1,5 +1,5 @@
 // Directive v-reveal : fait apparaître doucement un élément quand il entre à l'écran.
-// Respecte la préférence « réduire les animations » du système.
+// Utilise uniquement des classes CSS (aucun style inline) pour permettre une CSP stricte style-src 'self'.
 const prefersReducedMotion = () =>
   typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -23,7 +23,11 @@ function getObserver() {
 export const vReveal = {
   mounted(el, binding) {
     el.classList.add('reveal')
-    if (binding.value) el.style.transitionDelay = `${binding.value}ms`
+    const delay = Number(binding.value) || 0
+    if (delay > 0) {
+      const step = Math.min(Math.round(delay / 40) * 40, 400)
+      if (step > 0) el.classList.add(`reveal--d${step}`)
+    }
     const io = getObserver()
     if (!io || prefersReducedMotion()) {
       el.classList.add('is-visible')

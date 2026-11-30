@@ -5,7 +5,7 @@
         <g class="hero__links">
           <line v-for="(l, i) in links" :key="'l' + i" :x1="l[0]" :y1="l[1]" :x2="l[2]" :y2="l[3]" />
         </g>
-        <circle v-for="(n, i) in nodes" :key="'n' + i" :cx="n[0]" :cy="n[1]" :r="n[2]" class="hero__node" :style="{ animationDelay: (i * 0.37) % 4 + 's' }" />
+        <circle v-for="(n, i) in nodes" :key="'n' + i" :cx="n[0]" :cy="n[1]" :r="n[2]" class="hero__node" />
       </svg>
     </div>
 
