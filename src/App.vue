@@ -1,5 +1,5 @@
 <template>
-  <a href="#contenu" class="skip-link">Aller au contenu</a>
+  <a href="#contenu" class="skip-link">{{ ui.skipToContent }}</a>
   <AppHeader />
   <main id="contenu" class="page-main">
     <Transition name="page" mode="out-in">
@@ -26,6 +26,7 @@ import EducationSection from './components/EducationSection.vue'
 import ContactSection from './components/ContactSection.vue'
 import AppFooter from './components/AppFooter.vue'
 import { useActiveSection } from './composables/useActiveSection.js'
+import { usePreferences } from './composables/usePreferences.js'
 
 export default {
   name: 'App',
@@ -42,7 +43,8 @@ export default {
   },
   setup() {
     const active = useActiveSection()
-    return { active }
+    const { ui } = usePreferences()
+    return { active, ui }
   },
 }
 </script>

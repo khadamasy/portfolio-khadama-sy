@@ -19,8 +19,8 @@
       <rect x="21" y="10" width="2" height="5" rx="1" />
     </g>
 
-    <!-- Routage (router circular arrows) -->
-    <g v-else-if="key === 'routage'" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Routage / Routing (router circular arrows) -->
+    <g v-else-if="key === 'routage' || key === 'routing'" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9.5" fill="rgba(56,189,248,0.12)" />
       <path d="M8 9h7l-2.2-2.2M16 15H9l2.2 2.2" />
       <path d="M12 7v10" stroke-opacity="0.45" />
@@ -69,8 +69,8 @@
       <rect x="12.7" y="12.7" width="8.8" height="8.8" rx="1.2" />
     </g>
 
-    <!-- NAT/PAT / TCP/IP -->
-    <g v-else-if="key === 'nat/pat' || key === 'tcp/ip'" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- NAT/PAT / TCP/IP / LAN/WAN -->
+    <g v-else-if="['nat/pat', 'tcp/ip', 'lan/wan'].includes(key)" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9.2" fill="rgba(56,189,248,0.14)" />
       <ellipse cx="12" cy="12" rx="4.2" ry="9.2" />
       <path d="M3 12h18M4.5 7.5h15M4.5 16.5h15" />
@@ -106,8 +106,8 @@
       <path d="M8.3 11.2 15.8 7.8M8.3 12.8l7.5 3.4" />
     </g>
 
-    <!-- GPON / Asterisk / Téléphonie IP / ToIP / VoIP / SIP / RTP / WebRTC / ARI -->
-    <g v-else-if="['gpon', 'asterisk', 'telephonie ip', 'toip', 'voip', 'sip / rtp', 'webrtc', 'api ari'].includes(key)" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- GPON / Asterisk / Téléphonie IP / IP Telephony / ToIP / VoIP / SIP / RTP / WebRTC / ARI -->
+    <g v-else-if="['gpon', 'asterisk', 'telephonie ip', 'ip telephony', 'toip', 'voip', 'sip / rtp', 'webrtc', 'api ari'].includes(key)" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <circle cx="12" cy="12" r="9.5" fill="rgba(249,115,22,0.15)" />
       <path d="M12 6.5v11M7.2 9.2l9.6 5.6M16.8 9.2l-9.6 5.6" />
     </g>
@@ -143,8 +143,33 @@
       <path d="M7.2 14.5h9.6" stroke="#38BDF8" />
     </g>
 
-    <!-- Scapy / Hping3 / Kali Linux / Metasploit / Turbo Intruder / Aircrack-ng -->
-    <g v-else-if="['scapy', 'hping3', 'kali linux', 'metasploit', 'turbo intruder', 'aircrack-ng'].includes(key)" stroke="#F97316" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Kali Linux (blue dragon-style emblem) -->
+    <g v-else-if="key === 'kali linux'" stroke="#367BF0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M4 17c2.5-1.5 5-2 7.5-1.2 1.8.6 3.5 1.8 5.5 1.5 1.6-.2 2.8-1.4 3-2.8.2-1.7-1.1-3.1-2.8-3.3-1.4-.2-2.6.5-3.4 1.3" />
+      <path d="M5 12.5c2.2-2.5 5.4-4 9-3.8 2 .1 3.7.9 5 2.1" />
+      <path d="M8.5 7.5c2.2-1.8 5.2-2.5 8-1.5" />
+    </g>
+
+    <!-- Metasploit (official blue M shield) -->
+    <g v-else-if="key === 'metasploit'">
+      <path d="M12 2.5 19.5 5.5v6.2c0 4.8-3.3 8.6-7.5 9.8-4.2-1.2-7.5-5-7.5-9.8V5.5L12 2.5Z" fill="#2596CD" />
+      <path d="M8 15.8V8.5l4 4 4-4v7.3" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </g>
+
+    <!-- Wazuh (official cyan W.) -->
+    <g v-else-if="key === 'wazuh'">
+      <path d="M3.2 7.5 6.4 16.5 9.6 9.5 12.8 16.5 16 7.5" stroke="#00A9E0" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+      <circle cx="19.5" cy="15.6" r="1.8" fill="#00A9E0" />
+    </g>
+
+    <!-- pfSense (pf badge) -->
+    <g v-else-if="key === 'pfsense'">
+      <rect x="2.5" y="4" width="19" height="16" rx="3" fill="#212121" stroke="#38BDF8" stroke-width="1.3" />
+      <path d="M6.2 16V9.2h2.3a2 2 0 0 1 0 4H6.2M13.2 16v-5.3c0-1 .7-1.7 1.8-1.7h1.4M12 12h3.8" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+    </g>
+
+    <!-- Scapy / Hping3 / Turbo Intruder / Aircrack-ng / Pentesting -->
+    <g v-else-if="['scapy', 'hping3', 'turbo intruder', 'aircrack-ng', 'pentesting'].includes(key)" stroke="#F97316" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <polygon points="13,2 4,14 11,14 10,22 20,10 13,10" fill="rgba(249,115,22,0.2)" />
     </g>
 
@@ -152,6 +177,12 @@
     <g v-else-if="key === 'wireshark'">
       <circle cx="12" cy="12" r="9.5" fill="rgba(22,121,167,0.25)" stroke="#38BDF8" stroke-width="1.8" />
       <path d="M3.5 15.5h4.2c.8-4.5 3.6-8 7.5-8.5-1.4 2.5-1.5 5.5-.6 8.5h5.9" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+
+    <!-- Zabbix (official red Z square) -->
+    <g v-else-if="key === 'zabbix'">
+      <rect x="2.5" y="2.5" width="19" height="19" rx="3.2" fill="#D40000" />
+      <path d="M7.5 7.5h9l-9 9h9" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none" />
     </g>
 
     <!-- TLS / PKI / LUKS / USBGuard -->
@@ -174,13 +205,13 @@
       <rect x="10" y="10" width="11" height="11" rx="2.2" fill="rgba(56,189,248,0.18)" stroke="#38BDF8" />
     </g>
 
-    <!-- Automatisation / DevOps -->
-    <g v-else-if="key === 'automatisation' || key === 'devops'" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Automatisation / Automation / DevOps -->
+    <g v-else-if="['automatisation', 'automation', 'devops'].includes(key)" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M18.18 8A5.1 5.1 0 0 0 14.5 9.6L9.5 14.4A5.1 5.1 0 0 1 5.82 16a4 4 0 0 1 0-8 5.1 5.1 0 0 1 3.68 1.6l5 4.8A5.1 5.1 0 0 0 18.18 16a4 4 0 0 0 0-8Z" fill="rgba(56,189,248,0.14)" />
     </g>
 
-    <!-- SIEM / Wazuh / Suricata / VirusTotal / Forensique / Volatility / FTK Imager / Autopsy / Lynis / Nessus / Trivy -->
-    <g v-else-if="['siem', 'wazuh', 'suricata', 'virustotal', 'securite des infrastructures', 'tests de securite', 'forensique', 'volatility', 'ftk imager', 'autopsy', 'ntfs / mft', 'lynis', 'nessus', 'trivy'].includes(key)" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- SIEM / Suricata / VirusTotal / IDS/IPS / Forensique / Forensics / Volatility / FTK Imager / Autopsy / Lynis / Nessus / Trivy -->
+    <g v-else-if="['siem', 'suricata', 'virustotal', 'ids/ips', 'securite des infrastructures', 'tests de securite', 'forensique', 'forensics', 'volatility', 'ftk imager', 'autopsy', 'ntfs / mft', 'lynis', 'nessus', 'trivy'].includes(key)" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2.5 19 5.5v6c0 5-3.3 9-7 10.2-3.7-1.2-7-5.2-7-10.2v-6L12 2.5Z" fill="rgba(56,189,248,0.16)" />
       <circle cx="12" cy="11.5" r="2.6" stroke="#FACC15" />
       <path d="m14 13.5 2 2" stroke="#FACC15" />
@@ -221,6 +252,22 @@
       <path d="M18.5 3.5c-5 2-9.5 6.5-12 13.5l-2 3.5M14.5 7.5l3.5.5M11.5 11.5l4 .5M8.5 15.5l4 .5" />
     </g>
 
+    <!-- Ubuntu (official orange Circle of Friends) -->
+    <g v-else-if="key === 'ubuntu'">
+      <circle cx="12" cy="12" r="9.8" fill="#E95420" />
+      <circle cx="12" cy="12" r="4.3" fill="none" stroke="#FFFFFF" stroke-width="1.7" />
+      <circle cx="17.3" cy="12" r="1.45" fill="#FFFFFF" />
+      <circle cx="9.35" cy="7.4" r="1.45" fill="#FFFFFF" />
+      <circle cx="9.35" cy="16.6" r="1.45" fill="#FFFFFF" />
+    </g>
+
+    <!-- System Maintenance / Dual-boot / Hardware / Installation -->
+    <g v-else-if="['installation windows & linux', 'windows & linux installation', 'configuration dual-boot', 'dual-boot setup', 'reparation systeme windows', 'windows system repair', 'remplacement de composants pc', 'pc hardware replacement'].includes(key)" stroke="#38BDF8" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <rect x="3" y="4" width="18" height="12.5" rx="2" fill="rgba(56,189,248,0.14)" />
+      <path d="M8 20h8M12 16.5V20" />
+      <path d="m9.5 10.2 1.7 1.7 3.5-3.5" stroke="#34D399" />
+    </g>
+
     <!-- Linux (Tux penguin) -->
     <g v-else-if="key === 'linux'">
       <path d="M12 2.2c-3.1 0-4.6 2.4-4.6 5.5 0 1.4.4 2.5.4 3.4 0 1.2-2.1 2.9-2.1 5.6 0 2.5 1.8 4.5 6.3 4.5s6.3-2 6.3-4.5c0-2.7-2.1-4.4-2.1-5.6 0-.9.4-2 .4-3.4 0-3.1-1.5-5.5-4.6-5.5Z" fill="#263238" stroke="#90A4AE" stroke-width="0.9" />
@@ -247,8 +294,8 @@
       <path d="m6.5 9 3.2 3-3.2 3M11.5 15h5" stroke="#4EAA25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
-    <!-- Pare-feu (Firewall shield + flame/bricks) -->
-    <g v-else-if="key === 'pare-feu'">
+    <!-- Pare-feu / Firewall (Firewall shield + flame/bricks) -->
+    <g v-else-if="key === 'pare-feu' || key === 'firewall'">
       <path d="M12 2.5 19.5 5.5v6c0 5-3.4 9.1-7.5 10.3-4.1-1.2-7.5-5.3-7.5-10.3v-6L12 2.5Z" fill="rgba(249,115,22,0.18)" stroke="#F97316" stroke-width="1.8" />
       <path d="M12.3 7.5c.4 1.8 2.7 2.6 2.7 5.2a3 3 0 0 1-6 0c0-1.6 1-2.6 1.6-3.5.3.9.9 1.3.9 1.3s.4-1.6.8-3Z" fill="#EF4444" />
     </g>
@@ -260,20 +307,20 @@
       <path d="M10 11V9.2a2 2 0 0 1 4 0V11" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" />
     </g>
 
-    <!-- Analyse réseau (Wireshark fin + pulse) -->
-    <g v-else-if="key === 'analyse reseau'">
+    <!-- Analyse réseau / Network Analysis (Wireshark fin + pulse) -->
+    <g v-else-if="key === 'analyse reseau' || key === 'network analysis'">
       <circle cx="12" cy="12" r="9.5" fill="rgba(22,121,167,0.2)" stroke="#38BDF8" stroke-width="1.8" />
       <path d="M3.5 15.5h4.2c.8-4.5 3.6-8 7.5-8.5-1.4 2.5-1.5 5.5-.6 8.5h5.9" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
     </g>
 
-    <!-- Supervision (Monitoring pulse radar) -->
-    <g v-else-if="key === 'supervision'" stroke="#A855F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Supervision / Monitoring (Monitoring pulse radar) -->
+    <g v-else-if="key === 'supervision' || key === 'monitoring'" stroke="#A855F7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <rect x="2.5" y="4" width="19" height="16" rx="2.5" fill="rgba(168,85,247,0.14)" />
       <path d="M5.5 12h3l2-4.2 3 8.4 2-4.2h3" stroke="#C084FC" />
     </g>
 
-    <!-- Audit de sécurité (Shield + check magnifier) -->
-    <g v-else-if="key === 'audit de securite'" stroke="#EAB308" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Audit de sécurité / Security Audit (Shield + check magnifier) -->
+    <g v-else-if="key === 'audit de securite' || key === 'security audit'" stroke="#EAB308" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2.5 19 5.5v6c0 5-3.3 9-7 10.2-3.7-1.2-7-5.2-7-10.2v-6L12 2.5Z" fill="rgba(234,179,8,0.14)" />
       <path d="m9 12 2 2 4-4" stroke="#FACC15" stroke-width="2.2" />
     </g>
@@ -322,8 +369,8 @@
       <polygon points="9.2,14.5 15,17.8 15,22 9.2,18.7" />
     </g>
 
-    <!-- Fibre optique (optical fiber cables glowing) -->
-    <g v-else-if="key === 'fibre optique'" stroke="#00E5FF" stroke-width="2" stroke-linecap="round">
+    <!-- Fibre optique / Optical Fiber (optical fiber cables glowing) -->
+    <g v-else-if="key === 'fibre optique' || key === 'optical fiber'" stroke="#00E5FF" stroke-width="2" stroke-linecap="round">
       <path d="M3 18C7 18 9 7 19 7" />
       <path d="M3 14c4 0 7-4 14-4" stroke="#38BDF8" />
       <path d="M3 21c6 0 9-7 17-7" stroke="#818CF8" />
@@ -459,14 +506,14 @@
       <path d="M10.5 8.5 6.2 15.6M12 9v6.5M13.5 8.5l4.3 7.1" />
     </g>
 
-    <!-- Cybersécurité -->
-    <g v-else-if="key === 'cybersecurite'" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Cybersécurité / Cybersecurity -->
+    <g v-else-if="key === 'cybersecurite' || key === 'cybersecurity'" stroke="#38BDF8" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <path d="M12 2.5 19 5.5v6c0 5-3.3 9-7 10.2-3.7-1.2-7-5.2-7-10.2v-6L12 2.5Z" fill="rgba(56,189,248,0.18)" />
       <path d="m9 12 2 2 4-4" stroke="#34D399" stroke-width="2.2" />
     </g>
 
-    <!-- Réseaux / Réseaux informatiques -->
-    <g v-else-if="key === 'reseaux' || key === 'reseaux informatiques'" stroke="#60A5FA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Réseaux / Réseaux informatiques / Networking / Computer Networks -->
+    <g v-else-if="['reseaux', 'reseaux informatiques', 'networking', 'computer networks'].includes(key)" stroke="#60A5FA" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="2.5" width="6" height="4.5" rx="1" fill="rgba(96,165,250,0.22)" />
       <rect x="2.5" y="16.5" width="6" height="4.5" rx="1" fill="rgba(96,165,250,0.22)" />
       <rect x="15.5" y="16.5" width="6" height="4.5" rx="1" fill="rgba(96,165,250,0.22)" />
@@ -479,8 +526,8 @@
       <path d="M8.5 6.5a5 5 0 0 1 7 0M5.5 3.5a9.2 9.2 0 0 1 13 0M12 12v8M8.5 20h7" />
     </g>
 
-    <!-- Administration systèmes -->
-    <g v-else-if="key === 'administration systemes'" stroke="#A855F7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Administration systèmes / Systems Administration -->
+    <g v-else-if="key === 'administration systemes' || key === 'systems administration'" stroke="#A855F7" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
       <rect x="3" y="4" width="18" height="6" rx="1.5" fill="rgba(168,85,247,0.18)" />
       <rect x="3" y="14" width="18" height="6" rx="1.5" fill="rgba(168,85,247,0.18)" />
       <circle cx="6.5" cy="7" r="1" fill="#34D399" stroke="none" />

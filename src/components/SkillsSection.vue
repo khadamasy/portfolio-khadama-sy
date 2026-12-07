@@ -1,7 +1,7 @@
 <template>
   <section id="competences" class="section section--alt">
     <div class="container">
-      <SectionHeading eyebrow="Compétences" title="Compétences techniques" subtitle="Des réseaux à l'automatisation : les outils et technologies que je maîtrise." />
+      <SectionHeading :eyebrow="ui.skillsEyebrow" :title="ui.skillsTitle" :subtitle="ui.skillsSubtitle" />
       <div class="skills">
         <article v-for="(s, i) in skills" :key="s.title" class="skill card" v-reveal="(i % 3) * 90">
           <div class="skill__head">
@@ -21,16 +21,19 @@
 </template>
 
 <script>
+import { computed } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 import TechIcon from './TechIcon.vue'
 import SectionHeading from './SectionHeading.vue'
-import { skills } from '../data/profile.js'
+import { usePreferences } from '../composables/usePreferences.js'
 
 export default {
   name: 'SkillsSection',
   components: { BaseIcon, TechIcon, SectionHeading },
   setup() {
-    return { skills }
+    const { data, ui } = usePreferences()
+    const skills = computed(() => data.value.skills)
+    return { skills, ui }
   },
 }
 </script>

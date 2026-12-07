@@ -1,7 +1,7 @@
 <template>
   <section id="a-propos" class="section">
     <div class="container">
-      <SectionHeading eyebrow="À propos" title="Qui suis-je ?" />
+      <SectionHeading :eyebrow="ui.aboutEyebrow" :title="ui.aboutTitle" />
       <div class="about">
         <div class="about__text" v-reveal>
           <p v-for="(p, i) in about.paragraphs" :key="i">{{ p }}</p>
@@ -23,15 +23,19 @@
 </template>
 
 <script>
+import { computed } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 import SectionHeading from './SectionHeading.vue'
-import { about, profile } from '../data/profile.js'
+import { usePreferences } from '../composables/usePreferences.js'
 
 export default {
   name: 'AboutSection',
   components: { BaseIcon, SectionHeading },
   setup() {
-    return { about, profile }
+    const { data, ui } = usePreferences()
+    const about = computed(() => data.value.about)
+    const profile = computed(() => data.value.profile)
+    return { about, profile, ui }
   },
 }
 </script>

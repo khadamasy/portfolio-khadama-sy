@@ -1,12 +1,12 @@
 <template>
   <header class="header" :class="{ 'header--scrolled': scrolled }">
     <div class="container header__bar">
-      <a href="#accueil" class="brand" @click.prevent="go('accueil')" aria-label="Retour à l'accueil">
+      <a href="#accueil" class="brand" @click.prevent="go('accueil')" :aria-label="ui.backHome">
         <span class="brand__mark">{{ profile.initials }}</span>
         <span class="brand__name">{{ profile.name }}</span>
       </a>
 
-      <nav id="menu" class="nav" :class="{ 'nav--open': open }" aria-label="Navigation principale">
+      <nav id="menu" class="nav" :class="{ 'nav--open': open }" :aria-label="ui.mainNav">
         <a
           v-for="item in nav"
           :key="item.id"
@@ -24,33 +24,76 @@
         </a>
       </nav>
 
-      <button
-        class="burger"
-        type="button"
-        :aria-expanded="open ? 'true' : 'false'"
-        aria-controls="menu"
-        :aria-label="open ? 'Fermer le menu' : 'Ouvrir le menu'"
-        @click="open = !open"
-      >
-        <BaseIcon :name="open ? 'close' : 'menu'" :size="26" />
-      </button>
+      <div class="header__controls">
+        <div class="lang-switch" role="group" :aria-label="ui.langLabel">
+          <button
+            type="button"
+            class="lang-switch__btn"
+            :class="{ 'lang-switch__btn--active': lang === 'fr' }"
+            :aria-pressed="lang === 'fr' ? 'true' : 'false'"
+            @click="setLang('fr')"
+          >FR</button>
+          <button
+            type="button"
+            class="lang-switch__btn"
+            :class="{ 'lang-switch__btn--active': lang === 'en' }"
+            :aria-pressed="lang === 'en' ? 'true' : 'false'"
+            @click="setLang('en')"
+          >EN</button>
+        </div>
+
+        <button
+          type="button"
+          class="theme-toggle"
+          :aria-label="theme === 'dark' ? ui.switchToLight : ui.switchToDark"
+          :title="theme === 'dark' ? ui.switchToLight : ui.switchToDark"
+          @click="onThemeClick"
+        >
+          <BaseIcon :name="theme === 'dark' ? 'moon' : 'sun'" :size="18" />
+        </button>
+
+        <button
+          class="burger"
+          type="button"
+          :aria-expanded="open ? 'true' : 'false'"
+          aria-controls="menu"
+          :aria-label="open ? ui.closeMenu : ui.openMenu"
+          @click="open = !open"
+        >
+          <BaseIcon :name="open ? 'close' : 'menu'" :size="26" />
+        </button>
+      </div>
     </div>
+    <ThemeModal v-if="themeModalOpen" @close="themeModalOpen = false" />
   </header>
 </template>
 
 <script>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import BaseIcon from './BaseIcon.vue'
-import { nav, profile } from '../data/profile.js'
+import ThemeModal from './ThemeModal.vue'
+import { usePreferences } from '../composables/usePreferences.js'
 import { scrollToSection, useActiveSection } from '../composables/useActiveSection.js'
 
 export default {
   name: 'AppHeader',
-  components: { BaseIcon },
+  components: { BaseIcon, ThemeModal },
   setup() {
     const open = ref(false)
     const scrolled = ref(false)
-    const active = useActiveSection(nav.map((n) => n.id))
+    const themeModalOpen = ref(false)
+    const { lang, theme, data, ui, setLang, setLightTheme } = usePreferences()
+    const nav = computed(() => data.value.nav)
+    const profile = computed(() => data.value.profile)
+    const active = useActiveSection()
+
+    const onThemeClick = () => {
+      if (theme.value === 'dark') {
+        setLightTheme()
+      } else {
+        themeModalOpen.value = true
+      }
+    }
 
     const onScroll = () => { scrolled.value = window.scrollY > 10 }
     const onKey = (e) => { if (e.key === 'Escape') open.value = false }
@@ -68,7 +111,7 @@ export default {
       open.value = false
       scrollToSection(id)
     }
-    return { nav, profile, open, scrolled, active, go }
+    return { nav, profile, ui, lang, theme, setLang, onThemeClick, themeModalOpen, open, scrolled, active, go }
   },
 }
 </script>

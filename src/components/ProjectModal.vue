@@ -2,12 +2,12 @@
   <Teleport to="body">
     <div class="modal" role="dialog" aria-modal="true" :aria-labelledby="'titre-' + project.slug" @click.self="$emit('close')" @keydown="onKey">
       <div class="modal__panel" ref="panel" tabindex="-1">
-        <button type="button" class="modal__close" aria-label="Fermer la présentation du projet" @click="$emit('close')">
+        <button type="button" class="modal__close" :aria-label="ui.closeModal" @click="$emit('close')">
           <BaseIcon name="close" :size="24" />
         </button>
 
         <div v-if="project.image" class="modal__media">
-          <img :src="project.image" :alt="'Aperçu du projet ' + project.title" />
+          <img :src="project.image" :alt="ui.projectPreviewAlt + project.title" />
         </div>
 
         <div class="modal__content">
@@ -28,7 +28,7 @@
           </section>
 
           <section v-if="project.stack.length" class="modal__block">
-            <h3>Technologies</h3>
+            <h3>{{ ui.technologiesTitle }}</h3>
             <ul class="tags">
               <li v-for="t in project.stack" :key="t" class="tag">
                 <TechIcon :name="t" :size="18" />
@@ -52,6 +52,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 import TechIcon from './TechIcon.vue'
+import { usePreferences } from '../composables/usePreferences.js'
 
 export default {
   name: 'ProjectModal',
@@ -59,6 +60,7 @@ export default {
   props: { project: { type: Object, required: true } },
   emits: ['close'],
   setup(props, { emit }) {
+    const { ui } = usePreferences()
     const panel = ref(null)
     const safeLinks = computed(() =>
       (props.project.links || []).filter(
@@ -85,7 +87,7 @@ export default {
     })
     onBeforeUnmount(() => document.body.classList.remove('no-scroll'))
 
-    return { panel, onKey, safeLinks }
+    return { panel, onKey, safeLinks, ui }
   },
 }
 </script>

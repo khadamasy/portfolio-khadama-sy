@@ -13,7 +13,7 @@ export const profile = {
   roles: ['Réseaux informatiques', 'Cybersécurité', 'DevOps', 'Télécommunications', 'Administration systèmes'],
 
   // Photo : déposez votre photo dans public/img/ puis indiquez son chemin, ex. '/img/khadama-sy.jpg'
-  photo: '',
+  photo: '/img/khadama-sy.jpg',
 
   // CV : remplacez public/cv/CV-Khadama-SY.pdf par votre vrai CV (même nom de fichier)
   cv: '/cv/CV-Khadama-SY.pdf',
@@ -44,10 +44,10 @@ export const about = {
 }
 
 export const skills = [
-  { icon: 'network', title: 'Réseaux', items: ['Cisco', 'Routage', 'Switching', 'VLAN', 'RIP', 'OSPF'] },
-  { icon: 'server', title: 'Systèmes', items: ['Windows', 'Linux', 'Active Directory', 'SSH'] },
-  { icon: 'shield', title: 'Cybersécurité', items: ['Pare-feu', 'VPN', 'Analyse réseau', 'Supervision', 'Audit de sécurité'] },
-  { icon: 'infinity', title: 'DevOps', items: ['Docker', 'Git', 'GitHub', 'Jenkins', 'Ansible', 'Terraform'] },
+  { icon: 'network', title: 'Réseaux', items: ['Cisco', 'TCP/IP', 'LAN/WAN', 'Routage', 'Switching', 'VLAN', 'RIP', 'OSPF', 'Wireshark', 'Zabbix'] },
+  { icon: 'server', title: 'Systèmes', items: ['Ubuntu', 'Linux', 'Windows', 'Active Directory', 'SSH', 'Installation Windows & Linux', 'Configuration dual-boot', 'Réparation système Windows', 'Remplacement de composants PC'] },
+  { icon: 'shield', title: 'Cybersécurité', items: ['Pare-feu', 'VPN', 'Analyse réseau', 'Supervision', 'Audit de sécurité', 'Kali Linux', 'Pentesting', 'Metasploit', 'Wazuh', 'pfSense', 'IDS/IPS'] },
+  { icon: 'infinity', title: 'DevOps & Virtualisation', items: ['Docker', 'Git', 'GitHub', 'Jenkins', 'Ansible', 'Terraform', 'VMware', 'Hyper-V', 'VirtualBox', 'Proxmox'] },
   { icon: 'antenna', title: 'Télécommunications', items: ['Fibre optique', 'FTTH', '2G', '3G', '4G', '5G'] },
   { icon: 'code', title: 'Développement', items: ['HTML', 'CSS', 'JavaScript', 'Python', 'Node.js', 'PHP', 'Laravel', 'MySQL', 'PostgreSQL'] },
   { icon: 'layers', title: 'Bureautique & Gestion de projet', items: ['Word', 'Excel', 'PowerPoint', 'MS Project', 'Trello'] },

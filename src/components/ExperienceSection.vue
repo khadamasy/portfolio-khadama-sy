@@ -1,7 +1,7 @@
 <template>
   <section id="experiences" class="section">
     <div class="container">
-      <SectionHeading eyebrow="Parcours" title="Expériences professionnelles" />
+      <SectionHeading :eyebrow="ui.expEyebrow" :title="ui.expTitle" />
 
       <ol v-if="experiences.length" class="timeline">
         <li v-for="(e, i) in experiences" :key="e.role + e.company" class="timeline__item" v-reveal="i * 80">
@@ -26,17 +26,17 @@
       <div v-else class="card empty" v-reveal>
         <span class="empty__icon"><BaseIcon name="briefcase" :size="28" /></span>
         <div>
-          <h3>Mes expériences professionnelles seront bientôt présentées ici.</h3>
-          <p>En attendant, découvrez mes projets ou contactez-moi pour en savoir plus sur mon parcours.</p>
+          <h3>{{ ui.expEmptyTitle }}</h3>
+          <p>{{ ui.expEmptyText }}</p>
           <div class="empty__actions">
-            <a href="#projets" class="btn btn--ghost btn--sm" @click.prevent="go('projets')">Voir mes projets</a>
-            <a href="#contact" class="btn btn--primary btn--sm" @click.prevent="go('contact')">Me contacter</a>
+            <a href="#projets" class="btn btn--ghost btn--sm" @click.prevent="go('projets')">{{ ui.viewProjects }}</a>
+            <a href="#contact" class="btn btn--primary btn--sm" @click.prevent="go('contact')">{{ ui.contactMe }}</a>
           </div>
         </div>
       </div>
 
       <div v-if="certifications.length" class="certs">
-        <h3 class="certs__title">Certifications</h3>
+        <h3 class="certs__title">{{ ui.certificationsTitle }}</h3>
         <ul class="certs__list">
           <li v-for="c in certifications" :key="c.name" class="card cert" v-reveal>
             <BaseIcon name="award" />
@@ -44,7 +44,7 @@
               <strong>{{ c.name }}</strong>
               <span>{{ c.issuer }}<template v-if="c.year"> · {{ c.year }}</template></span>
             </div>
-            <a v-if="c.url" :href="c.url" target="_blank" rel="noopener noreferrer" class="cert__link" :aria-label="'Voir la certification ' + c.name">
+            <a v-if="c.url" :href="c.url" target="_blank" rel="noopener noreferrer" class="cert__link" :aria-label="ui.viewCertification + c.name">
               <BaseIcon name="external" :size="18" />
             </a>
           </li>
@@ -55,17 +55,21 @@
 </template>
 
 <script>
+import { computed } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 import TechIcon from './TechIcon.vue'
 import SectionHeading from './SectionHeading.vue'
-import { certifications, experiences } from '../data/profile.js'
+import { usePreferences } from '../composables/usePreferences.js'
 import { scrollToSection } from '../composables/useActiveSection.js'
 
 export default {
   name: 'ExperienceSection',
   components: { BaseIcon, TechIcon, SectionHeading },
   setup() {
-    return { experiences, certifications, go: scrollToSection }
+    const { data, ui } = usePreferences()
+    const experiences = computed(() => data.value.experiences)
+    const certifications = computed(() => data.value.certifications)
+    return { experiences, certifications, ui, go: scrollToSection }
   },
 }
 </script>

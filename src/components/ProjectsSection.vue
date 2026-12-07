@@ -1,11 +1,11 @@
 <template>
   <section id="projets" class="section section--alt">
     <div class="container">
-      <SectionHeading eyebrow="Réalisations" title="Projets réalisés" subtitle="Cliquez sur un projet pour découvrir sa présentation détaillée." />
+      <SectionHeading :eyebrow="ui.projectsEyebrow" :title="ui.projectsTitle" :subtitle="ui.projectsSubtitle" />
       <div class="projects">
         <article v-for="(p, i) in projects" :key="p.slug" class="project card" v-reveal="i * 120">
           <div class="project__media" :class="{ 'project__media--icon': !p.image }">
-            <img v-if="p.image" :src="p.image" :alt="'Aperçu du projet ' + p.title" loading="lazy" />
+            <img v-if="p.image" :src="p.image" :alt="ui.projectPreviewAlt + p.title" loading="lazy" />
             <span v-else class="project__bigicon"><BaseIcon :name="p.icon" :size="64" /></span>
           </div>
           <div class="project__body">
@@ -19,7 +19,7 @@
             <p class="project__short">{{ p.short }}</p>
             <div class="project__actions">
               <button type="button" class="btn btn--ghost btn--sm project__more" @click="openProject(p.slug, $event)">
-                Voir le détail <BaseIcon name="arrowRight" :size="17" />
+                {{ ui.viewDetail }} <BaseIcon name="arrowRight" :size="17" />
               </button>
               <a
                 v-for="l in safeLinks(p.links)"
@@ -49,20 +49,22 @@ import BaseIcon from './BaseIcon.vue'
 import TechIcon from './TechIcon.vue'
 import SectionHeading from './SectionHeading.vue'
 import ProjectModal from './ProjectModal.vue'
-import { projects } from '../data/profile.js'
+import { usePreferences } from '../composables/usePreferences.js'
 
 export default {
   name: 'ProjectsSection',
   components: { BaseIcon, TechIcon, SectionHeading, ProjectModal },
   setup() {
+    const { data, ui } = usePreferences()
+    const projects = computed(() => data.value.projects)
     const slug = ref('')
     let opener = null
-    const current = computed(() => projects.find((p) => p.slug === slug.value) || null)
+    const current = computed(() => projects.value.find((p) => p.slug === slug.value) || null)
 
     // Chaque projet a son adresse partageable : #projet-<slug>
     const readHash = () => {
       const m = location.hash.match(/^#projet-(.+)$/)
-      slug.value = m && projects.some((p) => p.slug === m[1]) ? m[1] : ''
+      slug.value = m && projects.value.some((p) => p.slug === m[1]) ? m[1] : ''
     }
     const openProject = (s, ev) => {
       opener = ev && ev.currentTarget
@@ -80,7 +82,7 @@ export default {
     onMounted(() => { readHash(); window.addEventListener('popstate', readHash) })
     onBeforeUnmount(() => window.removeEventListener('popstate', readHash))
 
-    return { projects, current, openProject, closeProject, safeLinks }
+    return { projects, ui, current, openProject, closeProject, safeLinks }
   },
 }
 </script>

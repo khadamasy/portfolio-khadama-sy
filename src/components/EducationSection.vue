@@ -1,7 +1,7 @@
 <template>
   <section id="formation" class="section">
     <div class="container">
-      <SectionHeading eyebrow="Formation" title="Parcours académique" />
+      <SectionHeading :eyebrow="ui.eduEyebrow" :title="ui.eduTitle" />
       <ol class="timeline">
         <li v-for="(e, i) in education" :key="e.degree" class="timeline__item" v-reveal="i * 80">
           <span class="timeline__dot"><BaseIcon name="graduation" :size="18" /></span>
@@ -29,16 +29,19 @@
 </template>
 
 <script>
+import { computed } from 'vue'
 import BaseIcon from './BaseIcon.vue'
 import TechIcon from './TechIcon.vue'
 import SectionHeading from './SectionHeading.vue'
-import { education } from '../data/profile.js'
+import { usePreferences } from '../composables/usePreferences.js'
 
 export default {
   name: 'EducationSection',
   components: { BaseIcon, TechIcon, SectionHeading },
   setup() {
-    return { education }
+    const { data, ui } = usePreferences()
+    const education = computed(() => data.value.education)
+    return { education, ui }
   },
 }
 </script>
